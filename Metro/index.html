@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmedabad Metro Route Finder</title>
+  <link rel="stylesheet" href="style.css?v=15" />
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-sm">
+    <div class="logo">Ahmedabad Metro</div>
+    <ul class="nav-links">
+      <!-- Logic: All main links removed, but keeping UL for spacing/future. Logo is the new Home. -->
+    </ul>
+    <!-- Theme Toggle Removed -->
+  </nav>
+
+  <header class="hero">
+    <!-- Image Carousel Background -->
+    <div class="carousel-container">
+      <div class="carousel-track">
+        <img src="image/image.png" class="carousel-img" alt="Metro Image 1">
+        <img src="image/image copy.png" class="carousel-img" alt="Metro Image 2">
+        <img src="image/image copy 3.png" class="carousel-img" alt="Metro Image 3">
+      </div>
+    </div>
+
+    <!-- Hero Content Overlay -->
+    <div class="hero-content">
+      <h1>Find Your Fastest Metro Route in Ahmedabad</h1>
+      <p>Plan your journey with ease and accuracy.</p>
+      <button onclick="openModal()"
+        style="padding: 12px 24px; font-size: 1.1em; cursor: pointer; margin-top: 50px; border: 2px solid #ffffff; border-radius: 50px; background: rgba(0,0,0,0.5); color: white; backdrop-filter: blur(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s;">
+        ℹ️ How It Works
+      </button>
+    </div>
+  </header>
+
+  <section class="content">
+    <h2>Why Choose Ahmedabad Metro Route Finder?</h2>
+    <p>
+      Our platform provides real-time metro route information, including the
+      fastest routes, travel time, and fare details.
+    </p>
+    <div class="features">
+      <div class="feature">
+        <h3>Fast & Accurate</h3>
+        <p>Get the quickest routes with real-time updates.</p>
+      </div>
+      <div class="feature">
+        <h3>Easy to Use</h3>
+        <p>Simple and user-friendly interface for all.</p>
+      </div>
+      <div class="feature">
+        <h3>Reliable Information</h3>
+        <p>Stay updated with the latest metro schedules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2>How the Algorithm Works</h2>
+      <p>We use <strong>Dijkstra's Algorithm</strong> to find the shortest path between stations.</p>
+      <ul>
+        <li><strong>Graph Representation:</strong> Stations are nodes, and tracks are edges with weights (distances).
+        </li>
+        <li><strong>Exploration:</strong> The algorithm explores all possible paths from the start station.</li>
+        <li><strong>Optimization:</strong> It always chooses the closest unvisited station to ensure the shortest total
+          distance.</li>
+      </ul>
+      <p>This allows us to guarantee the most efficient route for your journey!</p>
+    </div>
+  </div>
+
+  <section class="content phases-section">
+    <h2>Metro Phases</h2>
+    <div class="phases-container">
+      <div class="phase-card">
+        <h3>Phase 1</h3>
+        <p class="phase-subtitle">Blue Line (East-West)</p>
+        <ul id="phase-1-list"></ul>
+      </div>
+      <div class="phase-card">
+        <h3>Phase 2</h3>
+        <p class="phase-subtitle">Red Line (North-South)</p>
+        <ul id="phase-2-list"></ul>
+      </div>
+      <div class="phase-card">
+        <h3>Phase 3</h3>
+        <p class="phase-subtitle">Ring Route (Yellow)</p>
+        <ul id="phase-3-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-section">
+    <h2>Plan Your Metro Journey</h2>
+    <div class="controls">
+      <label for="source">Source Station:</label>
+      <input list="stations" id="source" placeholder="Type source station...">
+
+      <label for="destination">Destination Station:</label>
+      <input list="stations" id="destination" placeholder="Type destination station...">
+
+      <datalist id="stations">
+        <!-- Javascript will populate this -->
+      </datalist>
+
+      <button onclick="findRoute()">Find Route</button>
+    </div>
+
+    <!-- Algorithm Toggle Removed -->
+
+  </section>
+
+  <!-- Route Dashboard -->
+  <div id="route-dashboard" class="dashboard" style="display: none;">
+    <div class="dashboard-card">
+      <h4>Total Stations</h4>
+      <p id="total-stations">-</p>
+    </div>
+    <div class="dashboard-card">
+      <h4>Est. Time</h4>
+      <p id="total-time">-</p>
+    </div>
+    <div class="dashboard-card">
+      <h4>Total Distance</h4>
+      <p id="total-distance">-</p>
+    </div>
+    <div class="dashboard-card">
+      <h4>Interchanges</h4>
+      <p id="total-interchange">-</p>
+    </div>
+  </div>
+
+  <div id="metro-map"></div>
+  <div id="route-info"></div>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is this service free to use?</h3>
+      <p>
+        Yes! Metro Route Finder is completely free and accessible for
+        everyone.
+      </p>
+    </div>
+    <div class="faq-item">
+      <h3>Does it show real-time metro timings?</h3>
+      <p>
+        We provide estimated travel time, but for real-time updates, please
+        check the official metro website.
+      </p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I use this on mobile devices?</h3>
+      <p>Yes! Our platform is fully responsive and works on all devices.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Metro Route Finder | Designed to make your travel easy</p>
+    <p>For more details, visit <a href="#">our official metro website</a>.</p>
+  </footer>
+
+  <script src="station.js?v=15"></script>
+  <script src="graph.js?v=15"></script>
+  <script src="script.js?v=15"></script>
+  <script src="map.js?v=15"></script>
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBOpJ_ljE-X8BOKDxnxwmobaXTMyiBBIXw&callback=initMap"></script>
+</body>
+
+</html>
